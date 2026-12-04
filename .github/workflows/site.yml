@@ -66,14 +66,26 @@ jobs:
         run: python build_site.py
         env:
           PYTHONIOENCODING: utf-8
+      # Une autre exécution (ou un envoi) a pu enregistrer le journal entre-temps : plutôt qu'un rebase, qui bute
+      # sur les lignes ajoutées des deux côtés, on repart de la dernière version publiée et on y fusionne la nôtre
+      # (une ligne par match, la prédiction la plus récente gagne). Seul le journal est enregistré.
       - name: Enregistrer le journal de suivi
         run: |
           git config user.name "site-bot"
           git config user.email "site-bot@users.noreply.github.com"
-          git add results/predictions_log_public.csv
-          git diff --cached --quiet || git commit -m "Journal de suivi du site"
-          git pull --rebase --autostash -q || true
-          git push
+          LOG=results/predictions_log_public.csv
+          cp "$LOG" "$RUNNER_TEMP/ours.csv"
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q origin/main                       # index sur la dernière version publiée ; fichiers inchangés
+            git show "origin/main:$LOG" > "$RUNNER_TEMP/theirs.csv" 2>/dev/null || : > "$RUNNER_TEMP/theirs.csv"
+            python scripts/merge_log.py "$RUNNER_TEMP/theirs.csv" "$RUNNER_TEMP/ours.csv" "$LOG"
+            git add "$LOG"
+            if git diff --cached --quiet; then echo "journal déjà à jour"; break; fi
+            git commit -q -m "Journal de suivi du site"
+            if git push -q origin HEAD:main; then break; fi
+            echo "envoi refusé (journal modifié entre-temps), nouvelle tentative"; sleep $((attempt * 5))
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
