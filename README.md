@@ -1,7 +1,11 @@
 # Prédiction de l'issue des matchs de football (1 / N / 2)
 
-Premier League, La Liga, Serie A, Bundesliga et Ligue 1 — probabilités calibrées, validation
-chronologique stricte, comparaison honnête avec les bookmakers.
+Premier League, La Liga, Serie A, Bundesliga, Ligue 1, et depuis décembre 2026 Eredivisie et Liga Portugal —
+probabilités calibrées, validation chronologique stricte, comparaison honnête avec les bookmakers.
+
+Les étapes de recherche 1 à 18 ont été menées sur les cinq grands championnats. L'Eredivisie et la Liga
+Portugal ont été ajoutées après un test dédié (étape 19) ; elles n'ont pas de données joueurs ni de listes
+Rotowire, et passent donc toujours par le modèle de base (historique des matchs).
 
 Le rapport complet (résultats, conclusions, limites) est dans [results/rapport.md](results/rapport.md).
 
@@ -40,6 +44,9 @@ uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 | 15 | `python scripts/15_stakes.py` | Expérience : enjeu sportif (titre, Europe, maintien) |
 | 16 | `python scripts/16_retrain_with_stakes.py` | Modèle de production avec l'enjeu |
 | 17 | `python scripts/17_formations.py` | Expérience : compatibilité des systèmes de jeu (non retenue) |
+| 18 | `python scripts/18_threshold_upsets.py` | Seuil de pronostic (60 %) et modèle de contre-performance |
+| 19 | `python scripts/19_new_leagues.py` | Expérience : Championship, Eredivisie, Liga Portugal, Ligue 2 (deux retenus) |
+| 20 | `python scripts/20_retrain_seven_leagues.py` | Modèle de production sur sept championnats |
 
 ## Prédictions de la semaine (automatique)
 
@@ -65,7 +72,7 @@ par défaut. Elle propose une fiche par match (forme, Elo, scores probables, abs
 match), un match à la une, la recherche, des équipes favorites, les derniers résultats, un suivi en graphique
 et une version anglaise. Liens directs : `#top`, `#suivi`, `#modele`, `?open=N`, `?lang=en`.
 
-**Blessés et actualité** : à chaque calcul, l'application lit les listes de blessés, incertains et suspendus que Rotowire publie avant chaque match des cinq championnats (`src/injuries.py`, une page par championnat, gardée une heure en cache). C'est la source qui fait foi. Elle lit aussi dix flux RSS publics (BBC, The Guardian, Sky, L'Équipe, AS, Mundo Deportivo, Gazzetta, Corriere dello Sport, Sportschau, Foot Mercato), dont `src/news.py` extrait les absences sans IA payante : ces articles complètent les listes Rotowire (liens, durée) et ne décident seuls que pour une équipe dont Rotowire ne publie pas le match. Les matchs concernés sont recalculés avec une composition probable. Désactivable avec `USE_NEWS` dans `config.py`. Les absences retenues sont consignées dans `results/news_absences_log.csv` pour mesurer leur apport après quelques semaines.
+**Blessés et actualité** : à chaque calcul, l'application lit les listes de blessés, incertains et suspendus que Rotowire publie avant chaque match des cinq grands championnats (`src/injuries.py`, une page par championnat, gardée une heure en cache). C'est la source qui fait foi. Elle lit aussi dix flux RSS publics (BBC, The Guardian, Sky, L'Équipe, AS, Mundo Deportivo, Gazzetta, Corriere dello Sport, Sportschau, Foot Mercato), dont `src/news.py` extrait les absences sans IA payante : ces articles complètent les listes Rotowire (liens, durée) et ne décident seuls que pour une équipe dont Rotowire ne publie pas le match. Les matchs concernés sont recalculés avec une composition probable. Désactivable avec `USE_NEWS` dans `config.py`. Les absences retenues sont consignées dans `results/news_absences_log.csv` pour mesurer leur apport après quelques semaines.
 
 **Version hébergée** : `python build_site.py` fabrique un site statique dans `site/` (sans écussons ni
 données joueurs), mis à jour automatiquement par `.github/workflows/site.yml`. Voir `DEPLOY.md`.

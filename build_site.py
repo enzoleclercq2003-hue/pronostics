@@ -47,7 +47,7 @@ def build_page(use_players: bool) -> str:
         assert old in html, f"repère introuvable dans la page : {old}"
         html = html.replace(old, new)
     flag = f"<script>window.SITE = {json.dumps({'players': use_players})};</script>\n"
-    meta = ('<meta name="robots" content="noindex, nofollow">\n<meta name="description" content="Probabilités des matchs de football des cinq grands championnats, '
+    meta = ('<meta name="robots" content="noindex, nofollow">\n<meta name="description" content="Probabilités des matchs de football de sept championnats européens, '
             'calculées par un modèle statistique documenté. Estimation, pas un conseil de pari.">\n')
     assert "<style>" in html
     return html.replace("<style>", meta + flag + "<style>", 1)

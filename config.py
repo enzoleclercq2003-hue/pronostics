@@ -23,6 +23,12 @@ LEAGUES = {
 INCLUDE_LIGUE1 = True  # option : ajouter la Ligue 1 (code F1)
 if INCLUDE_LIGUE1:
     LEAGUES["F1"] = "Ligue 1"
+# Championnats ajoutés après un test dédié (scripts/19_new_leagues.py) : précision des pronostics au seuil
+# au niveau des cinq grands, écart aux bookmakers du même ordre. Pas de données joueurs pour ces deux
+# championnats : ils passent toujours par le modèle de base (historique des matchs).
+LEAGUES["N1"] = "Eredivisie"
+LEAGUES["P1"] = "Liga Portugal"
+TOP5 = ["E0", "SP1", "I1", "D1", "F1"]      # championnats couverts par les données joueurs et Rotowire
 
 # --- Saisons (identifiées par l'année de début : 2005 = saison 2005/06) -----
 FIRST_SEASON = 2005
@@ -58,7 +64,7 @@ FALLBACK_URL = (
 FALLBACK_SLUGS = {
     "E0": "premier-league", "SP1": "la-liga", "I1": "serie-a",
     "D1": "bundesliga", "F1": "ligue-1",
-}
+}                                  # pas de source de secours pour les autres championnats
 
 # --- Elo (K et avantage du terrain sont optimisés par validation, cf. scripts/02) ---
 ELO_INIT = 1500.0

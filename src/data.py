@@ -68,7 +68,7 @@ def fetch_raw(league: str, season: int, refresh: bool = False) -> tuple[bytes | 
         return path.read_bytes(), f"cache ({source})"
     content = _download(cfg.PRIMARY_URL.format(season_code=cfg.season_code(season), league=league))
     source = "football-data.co.uk"
-    if content is None:
+    if content is None and league in cfg.FALLBACK_SLUGS:
         content = _download(cfg.FALLBACK_URL.format(
             slug=cfg.FALLBACK_SLUGS[league], season_code=cfg.season_code(season)))
         source = "github datasets/football-datasets (secours, sans cotes)"

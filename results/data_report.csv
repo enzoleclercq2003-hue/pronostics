@@ -20,7 +20,7 @@ E0,2022,380,cache (football-data.co.uk),
 E0,2023,380,cache (football-data.co.uk),
 E0,2024,380,cache (football-data.co.uk),
 E0,2025,380,cache (football-data.co.uk),
-E0,2026,100,football-data.co.uk,
+E0,2026,130,football-data.co.uk,
 SP1,2005,380,cache (football-data.co.uk),
 SP1,2006,380,cache (football-data.co.uk),
 SP1,2007,380,cache (football-data.co.uk),
@@ -42,7 +42,7 @@ SP1,2022,380,cache (football-data.co.uk),
 SP1,2023,380,cache (football-data.co.uk),
 SP1,2024,380,cache (football-data.co.uk),
 SP1,2025,380,cache (football-data.co.uk),
-SP1,2026,119,football-data.co.uk,
+SP1,2026,141,football-data.co.uk,
 I1,2005,380,cache (football-data.co.uk),
 I1,2006,380,cache (football-data.co.uk),
 I1,2007,380,cache (football-data.co.uk),
@@ -64,7 +64,7 @@ I1,2022,380,cache (football-data.co.uk),
 I1,2023,380,cache (football-data.co.uk),
 I1,2024,380,cache (football-data.co.uk),
 I1,2025,380,cache (football-data.co.uk),
-I1,2026,110,football-data.co.uk,
+I1,2026,130,football-data.co.uk,
 D1,2005,306,cache (football-data.co.uk),"HST,AST"
 D1,2006,306,cache (football-data.co.uk),
 D1,2007,306,cache (football-data.co.uk),
@@ -86,7 +86,7 @@ D1,2022,306,cache (football-data.co.uk),
 D1,2023,306,cache (football-data.co.uk),
 D1,2024,306,cache (football-data.co.uk),
 D1,2025,306,cache (football-data.co.uk),
-D1,2026,81,football-data.co.uk,
+D1,2026,99,football-data.co.uk,
 F1,2005,380,cache (football-data.co.uk),"HF,AF,HC,AC"
 F1,2006,380,cache (football-data.co.uk),"HF,AF"
 F1,2007,380,cache (football-data.co.uk),
@@ -108,4 +108,48 @@ F1,2022,380,cache (football-data.co.uk),
 F1,2023,306,cache (football-data.co.uk),
 F1,2024,306,cache (football-data.co.uk),
 F1,2025,306,cache (football-data.co.uk),
-F1,2026,90,football-data.co.uk,
+F1,2026,108,football-data.co.uk,
+N1,2005,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+N1,2006,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+N1,2007,274,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+N1,2008,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+N1,2009,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+N1,2010,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+N1,2011,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+N1,2012,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+N1,2013,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+N1,2014,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+N1,2015,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+N1,2016,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+N1,2017,306,cache (football-data.co.uk),
+N1,2018,306,cache (football-data.co.uk),
+N1,2019,232,cache (football-data.co.uk),
+N1,2020,306,cache (football-data.co.uk),
+N1,2021,306,cache (football-data.co.uk),
+N1,2022,306,cache (football-data.co.uk),
+N1,2023,306,cache (football-data.co.uk),
+N1,2024,306,cache (football-data.co.uk),
+N1,2025,306,cache (football-data.co.uk),
+N1,2026,126,football-data.co.uk,
+P1,2005,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+P1,2006,240,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+P1,2007,208,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+P1,2008,240,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+P1,2009,240,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+P1,2010,240,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+P1,2011,240,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+P1,2012,240,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+P1,2013,240,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+P1,2014,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+P1,2015,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+P1,2016,306,cache (football-data.co.uk),"HS,AS,HST,AST,HF,AF,HC,AC,HY,AY,HR,AR"
+P1,2017,306,cache (football-data.co.uk),
+P1,2018,306,cache (football-data.co.uk),
+P1,2019,306,cache (football-data.co.uk),
+P1,2020,306,cache (football-data.co.uk),
+P1,2021,306,cache (football-data.co.uk),
+P1,2022,306,cache (football-data.co.uk),
+P1,2023,306,cache (football-data.co.uk),
+P1,2024,306,cache (football-data.co.uk),
+P1,2025,306,cache (football-data.co.uk),
+P1,2026,107,football-data.co.uk,

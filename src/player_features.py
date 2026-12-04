@@ -159,7 +159,8 @@ def build_player_features(matches: pd.DataFrame, tables: dict[str, pd.DataFrame]
     feat = feat.join(_aggregate(pxi, "pxi")).join(_aggregate(xi, "xi"))
 
     # Les 11 joueurs les plus chers de l'effectif récent (qualité de l'effectif, composition non requise)
-    squad = squad.sort_values("market_value_in_eur", ascending=False)
+    # départage stable des valeurs égales (sinon le onze retenu dépend de l'ordre des lignes)
+    squad = squad.sort_values(["market_value_in_eur", "player_id"], ascending=[False, True], kind="mergesort")
     top = squad.groupby(["game_id", "club_id"]).head(11)
     top_grp = top.groupby(["game_id", "club_id"])["market_value_in_eur"]
     top_sum = top_grp.sum(min_count=1).where(top_grp.count() >= 11)

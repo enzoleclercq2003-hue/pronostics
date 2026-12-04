@@ -17,7 +17,8 @@ import pandas as pd
 import config as cfg
 from src.pipeline import resolve_team
 
-FEEDS = {"E0": "epl", "SP1": "la-liga", "I1": "serie-a", "D1": "bundesliga", "F1": "ligue-1"}
+FEEDS = {"E0": "epl", "SP1": "la-liga", "I1": "serie-a", "D1": "bundesliga", "F1": "ligue-1",
+         "N1": "eredivisie", "P1": "primeira-liga"}
 FEED_URL = "https://fixturedownload.com/feed/json/{slug}-{season}"
 ODDS_URL = "https://www.football-data.co.uk/fixtures.csv"
 HEADERS = {"User-Agent": "match-predictor/1.0 (usage personnel)"}
@@ -106,7 +107,7 @@ def load_odds() -> pd.DataFrame:
 # football-data.co.uk et le calendrier publient les scores avec plusieurs heures à plusieurs jours de
 # retard ; les tableaux de scores publics d'ESPN les donnent dès la fin du match. Seuls les scores
 # (des faits) sont repris, rattachés aux affiches du calendrier.
-ESPN_SLUGS = {"E0": "eng.1", "SP1": "esp.1", "I1": "ita.1", "D1": "ger.1", "F1": "fra.1"}
+from src.espn import ALL_SLUGS as ESPN_SLUGS
 ESPN_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={day:%Y%m%d}"
 
 

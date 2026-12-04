@@ -1,12 +1,37 @@
 {
+ "AZ Alkmaar": [
+  "#ef2f24",
+  "#ffffff",
+  "band"
+ ],
+ "Academico Viseu": [
+  "#000000",
+  "#c60000",
+  "band"
+ ],
+ "Ajax": [
+  "#df1b27",
+  "#4d6286",
+  "band"
+ ],
  "Alaves": [
   "#0000ff",
   "#ffc0cb",
   "band"
  ],
+ "Alverca": [
+  "#0047ab",
+  "#c60000",
+  "band"
+ ],
  "Angers": [
   "#1a1a1a",
   "#ffffff",
+  "band"
+ ],
+ "Arouca": [
+  "#ffea01",
+  "#293dc2",
   "band"
  ],
  "Arsenal": [
@@ -54,6 +79,11 @@
   "#ffffff",
   "band"
  ],
+ "Benfica": [
+  "#ca281d",
+  "#1a1a1a",
+  "band"
+ ],
  "Betis": [
   "#ffffff",
   "#00954c",
@@ -89,6 +119,16 @@
   "#ffffff",
   "band"
  ],
+ "Cambuur": [
+  "#fcee33",
+  "#98994e",
+  "band"
+ ],
+ "Casa Pia": [
+  "#000000",
+  "#c60000",
+  "band"
+ ],
  "Celta": [
   "#8ac3ee",
   "#ffffff",
@@ -113,6 +153,11 @@
   "#1b458f",
   "#c4122e",
   "stripes"
+ ],
+ "Den Haag": [
+  "#307b64",
+  "#a0ffe5",
+  "band"
  ],
  "Dortmund": [
   "#fde100",
@@ -139,9 +184,24 @@
   "#007fc8",
   "stripes"
  ],
+ "Estoril": [
+  "#ffea01",
+  "#293dc2",
+  "band"
+ ],
+ "Estrela": [
+  "#3b8132",
+  "#de0a26",
+  "band"
+ ],
  "Everton": [
   "#003399",
   "#ffffff",
+  "band"
+ ],
+ "Excelsior": [
+  "#000000",
+  "#b41226",
   "band"
  ],
  "FC Koln": [
@@ -149,8 +209,23 @@
   "#ed1c24",
   "band"
  ],
+ "Famalicao": [
+  "#ffffff",
+  "#183760",
+  "band"
+ ],
+ "Feyenoord": [
+  "#ef2f24",
+  "#000000",
+  "band"
+ ],
  "Fiorentina": [
   "#482e92",
+  "#ffffff",
+  "band"
+ ],
+ "For Sittard": [
+  "#fcee33",
   "#ffffff",
   "band"
  ],
@@ -179,9 +254,34 @@
   "#7f1734",
   "band"
  ],
+ "Gil Vicente": [
+  "#de1f26",
+  "#ffffff",
+  "band"
+ ],
+ "Go Ahead Eagles": [
+  "#f80017",
+  "#8f0058",
+  "band"
+ ],
+ "Groningen": [
+  "#ffffff",
+  "#30565c",
+  "band"
+ ],
+ "Guimaraes": [
+  "#ffffff",
+  "#000000",
+  "band"
+ ],
  "Hamburg": [
   "#ffffff",
   "#0a3f86",
+  "band"
+ ],
+ "Heerenveen": [
+  "#003eff",
+  "#1a316b",
   "band"
  ],
  "Hoffenheim": [
@@ -299,6 +399,11 @@
   "#000000",
   "band"
  ],
+ "Maritimo": [
+  "#008222",
+  "#01e5db",
+  "band"
+ ],
  "Marseille": [
   "#ffffff",
   "#2faee0",
@@ -319,6 +424,16 @@
   "#ffffff",
   "band"
  ],
+ "Moreirense": [
+  "#288a00",
+  "#000000",
+  "band"
+ ],
+ "Nacional": [
+  "#000000",
+  "#000099",
+  "band"
+ ],
  "Napoli": [
   "#12a0d7",
   "#ffffff",
@@ -334,6 +449,11 @@
   "#000000",
   "stripes"
  ],
+ "Nijmegen": [
+  "#ef2f24",
+  "#84aee7",
+  "band"
+ ],
  "Nott'm Forest": [
   "#c8102e",
   "#1b3624",
@@ -342,6 +462,11 @@
  "Osasuna": [
   "#cd0000",
   "#ffffff",
+  "band"
+ ],
+ "PSV Eindhoven": [
+  "#ef2f24",
+  "#000000",
   "band"
  ],
  "Paderborn": [
@@ -364,6 +489,11 @@
   "#ffdd30",
   "band"
  ],
+ "Porto": [
+  "#0000dd",
+  "#ffa000",
+  "band"
+ ],
  "RB Leipzig": [
   "#ffffff",
   "#dd0741",
@@ -379,9 +509,19 @@
   "#000000",
   "band"
  ],
+ "Rio Ave": [
+  "#3b8649",
+  "#ff621a",
+  "band"
+ ],
  "Roma": [
   "#8e1f2f",
   "#f0bc42",
+  "band"
+ ],
+ "Santa Clara": [
+  "#c60000",
+  "#ddbf64",
   "band"
  ],
  "Santander": [
@@ -409,6 +549,21 @@
   "#0067b1",
   "stripes"
  ],
+ "Sp Braga": [
+  "#de1f26",
+  "#2b6a36",
+  "band"
+ ],
+ "Sp Lisbon": [
+  "#008127",
+  "#ffffff",
+  "band"
+ ],
+ "Sparta Rotterdam": [
+  "#f31522",
+  "#84aee7",
+  "band"
+ ],
  "Strasbourg": [
   "#009fe3",
   "#ffffff",
@@ -422,6 +577,11 @@
  "Sunderland": [
   "#eb172b",
   "#ffb6c1",
+  "band"
+ ],
+ "Telstar": [
+  "#c60000",
+  "#fcee33",
   "band"
  ],
  "Torino": [
@@ -444,6 +604,11 @@
   "#fafafc",
   "band"
  ],
+ "Twente": [
+  "#f31522",
+  "#9df9f7",
+  "band"
+ ],
  "Udinese": [
   "#ffffff",
   "#000000",
@@ -452,6 +617,11 @@
  "Union Berlin": [
   "#eb1923",
   "#ffd700",
+  "band"
+ ],
+ "Utrecht": [
+  "#f31522",
+  "#1a316b",
   "band"
  ],
  "Valencia": [
@@ -477,6 +647,16 @@
  "Werder Bremen": [
   "#1d9053",
   "#ffffff",
+  "band"
+ ],
+ "Willem II": [
+  "#1a316b",
+  "#96c0df",
+  "band"
+ ],
+ "Zwolle": [
+  "#0000d4",
+  "#000000",
   "band"
  ]
 }

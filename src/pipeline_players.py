@@ -78,7 +78,8 @@ def news_lineups(extra_link, extra_lineups, report, fx, verbose=False):
 
 
 def fit_player_models(base, fold: pd.DataFrame, train_mask: np.ndarray) -> dict[str, Model]:
-    train = fold[train_mask & (fold.season >= PLAYER_START_SEASON)]
+    # championnats couverts par les données joueurs seulement : ailleurs ces variables seraient imputées
+    train = fold[train_mask & (fold.season >= PLAYER_START_SEASON) & fold.league.isin(cfg.TOP5)]
     params = load_params("logreg")
     return {"effectifs": Model("logreg", params, base.features + LIVE_PRE_COLS).fit(train),
             "composition": Model("logreg", params, base.features + LIVE_PRE_COLS + LIVE_LINEUP_COLS).fit(train)}

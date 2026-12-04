@@ -15,7 +15,7 @@ import pandas as pd
 from PIL import Image, ImageDraw
 
 import config as cfg
-from src.espn import CACHE, HEADERS, SLUGS
+from src.espn import ALL_SLUGS as SLUGS, CACHE, HEADERS, SLUGS as LINEUP_SLUGS, _events
 
 APP_DIR = cfg.ROOT_DIR / "app" if hasattr(cfg, "ROOT_DIR") else cfg.RAW_DIR.parent.parent / "app"
 LOGO_DIR = APP_DIR / "logos"
@@ -73,6 +73,18 @@ def make_icon(size: int = 1024) -> Image.Image:
     return icon
 
 
+def _fill_scoreboards(history: pd.DataFrame, n_days: int = 8):
+    """Championnats sans compositions ESPN (Eredivisie, Liga Portugal) : aucun tableau de scores n'est
+    téléchargé par ailleurs. On en récupère quelques journées jouées de la saison en cours, de quoi relier
+    chaque nom d'équipe ESPN à celui de l'historique (et trouver son écusson)."""
+    for league in set(SLUGS) - set(LINEUP_SLUGS):
+        if league not in cfg.LEAGUES or any((CACHE / SLUGS[league]).glob("scoreboard_*.json")):
+            continue
+        h = history[(history.league == league) & (history.season == cfg.CURRENT_SEASON) & history["FTR"].notna()]
+        for day in sorted(set(h.Date))[-n_days:]:
+            _events(league, pd.Timestamp(day))
+
+
 def _espn_teams() -> pd.DataFrame:
     """(championnat, nom ESPN, identifiant, logo) et événements joués, lus dans le cache des calendriers ESPN."""
     events = []
@@ -121,6 +133,7 @@ def export_team_colors(history: pd.DataFrame) -> dict:
     Sert aux pastilles du site public, qui n'affiche aucun écusson. Les couleurs d'un club ne sont pas
     protégées comme l'est son logo. À relancer en début de saison pour les promus."""
     from src.live_players import _team_votes
+    _fill_scoreboards(history)
     events = _espn_teams()
     names = _team_votes(events, history[history["FTR"].notna()])
     colors = {}
@@ -152,6 +165,7 @@ def ensure_team_logos(history: pd.DataFrame, size: int = 112) -> dict:
     LOGO_DIR.mkdir(parents=True, exist_ok=True)
     index_path = LOGO_DIR / "index.json"
     index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
+    _fill_scoreboards(history)
     events = _espn_teams()
     if events.empty:
         return index

@@ -16,7 +16,8 @@ import pandas as pd
 import config as cfg
 
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/{what}"
-SLUGS = {"E0": "eng.1", "SP1": "esp.1", "I1": "ita.1", "D1": "ger.1", "F1": "fra.1"}
+SLUGS = {"E0": "eng.1", "SP1": "esp.1", "I1": "ita.1", "D1": "ger.1", "F1": "fra.1"}      # compositions (joueurs)
+ALL_SLUGS = {**SLUGS, "N1": "ned.1", "P1": "por.1"}                                         # scores, écussons, couleurs
 HEADERS = {"User-Agent": "match-predictor/1.0 (usage personnel)"}
 CACHE = cfg.RAW_DIR / "espn"
 PAUSE = 0.25          # secondes entre deux requêtes, par politesse
@@ -43,7 +44,7 @@ def _cached(path, url: str, final) -> dict | None:
 
 
 def _events(league: str, day: pd.Timestamp) -> list[dict]:
-    slug = SLUGS[league]
+    slug = ALL_SLUGS[league]
     path = CACHE / slug / f"scoreboard_{day:%Y%m%d}.json"
     url = BASE.format(slug=slug, what="scoreboard") + f"?dates={day:%Y%m%d}"
     data = _cached(path, url, lambda d: bool(d.get("events")) and all(e["status"]["type"].get("completed") for e in d["events"]))

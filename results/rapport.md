@@ -364,6 +364,39 @@ contre 29 à 30 % pour l'ensemble des pronostics. Mise en production (`src/decis
 sur l'historique. Sur le test final, l'écart limité aux seuls pronostics n'est pas significatif à 95 % :
 l'alerte signale une fragilité, elle ne retourne pas le pronostic.
 
+### Nouveaux championnats (Eredivisie et Liga Portugal retenues)
+
+Quatre championnats avec un historique suffisant sur football-data.co.uk ont été testés sans rien changer
+aux réglages (`scripts/19_new_leagues.py`) : Championship, Eredivisie, Liga Portugal, Ligue 2. Même modèle
+de base que la production, appris sur l'ensemble des championnats (une variable indicatrice par championnat),
+chaque saison prédite par un modèle appris sur les saisons antérieures, calibration par température.
+Résultats : `results/new_leagues_experiment.csv`.
+
+| Saisons 2020-2024 | Précision | Bookmakers | Matchs pronostiqués à 60 % | Pronostics justes | Bookmakers, même règle |
+|---|---|---|---|---|---|
+| Championship | 46,7 % | 47,6 % | 8 % | 65,5 % | 65,9 % |
+| Eredivisie | 55,7 % | 56,2 % | 41 % | 69,9 % | 72,1 % |
+| Liga Portugal | 55,4 % | 56,7 % | 34 % | 78,6 % | 78,6 % |
+| Ligue 2 | 45,4 % | 46,7 % | 4 % | 69,5 % | 73,9 % |
+| 5 grands (repère) | 52,7 % | 53,7 % | 28 % | 69,4 % | 70,5 % |
+
+Le Championship et la Ligue 2, très serrés, ne produisent presque aucun pronostic au seuil retenu
+(une quinzaine par saison en Ligue 2) : écartés. L'Eredivisie et la Liga Portugal sont retenues :
+beaucoup de pronostics, aussi justes que dans les cinq grands, et un écart de log loss aux bookmakers
+du même ordre (+0,008 et +0,005, contre +0,011). Comme ailleurs, le modèle ne bat pas le marché et les
+paris « valeur » y perdent de l'argent.
+
+Mise en production (`scripts/20_retrain_seven_leagues.py`, `results/seven_leagues_production.csv`) :
+modèle de production complet (clustering, enjeu, calibration) réappris sur les sept championnats. Sur les
+cinq grands, il reste au niveau du modèle précédent (walk-forward 2020-2024 : log loss 0,9812 contre 0,9814,
+précision 52,9 % contre 52,6 % ; 2025/26 : 0,9877 contre 0,9876). Eredivisie et Liga Portugal en
+walk-forward : 71,6 % et 79,3 % de pronostics justes au seuil de 60 %, sur 39 % et 33 % des matchs
+(bookmakers soumis à la même règle : 72,2 % et 78,6 %). Pas de données joueurs (Transfermarkt, compositions
+ESPN) ni de listes Rotowire pour ces deux championnats : leurs matchs passent toujours par le modèle de base,
+et les modèles joueurs restent appris sur les seuls cinq grands. L'ancien modèle est conservé sous
+`models/best_pipeline_5leagues.joblib`. Les tables de recherche des étapes 1 à 18 (`data/processed/features.pkl`,
+`folds/`, `oos/`) restent celles des cinq grands.
+
 ## 9. Limites
 
 - Le test final ne compte que 1 752 matchs : les intervalles de confiance sont larges (± 2,3 points de précision).

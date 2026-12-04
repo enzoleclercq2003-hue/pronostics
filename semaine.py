@@ -3,7 +3,7 @@
     python semaine.py            (ou double-clic sur « Predictions de la semaine.bat »)
 
 1. met à jour l'historique des résultats (football-data.co.uk) ;
-2. récupère le calendrier des cinq championnats et garde les matchs de la semaine en cours ;
+2. récupère le calendrier des championnats suivis (config.LEAGUES) et garde les matchs de la semaine en cours ;
 3. calcule les probabilités avec le modèle sauvegardé (sans cotes) ;
 4. écrit la page `predictions_semaine.html` et l'ouvre dans le navigateur.
 
